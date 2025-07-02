@@ -20,6 +20,7 @@ class AppResource extends Resource
 {
     protected static ?string $model = App::class;
 
+
     protected static string|UnitEnum|null $navigationGroup = NavigationGroupEnum::APPS;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingStorefront;
