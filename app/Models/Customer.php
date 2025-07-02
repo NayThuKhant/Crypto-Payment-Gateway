@@ -26,6 +26,12 @@ class Customer extends Model
 
     public function wallets(): Customer|HasMany
     {
-       return $this->hasMany(Wallet::class);
+        return $this->hasMany(Wallet::class);
+    }
+
+    public function walletsWithBalance(): Customer|HasMany
+    {
+        return $this->hasMany(Wallet::class)
+            ->where('balance', '>', 0);
     }
 }

@@ -4,7 +4,6 @@ namespace App\Observers;
 
 use App\Models\Crypto;
 use App\Models\Customer;
-use App\Models\Wallet;
 
 class CustomerObserver
 {

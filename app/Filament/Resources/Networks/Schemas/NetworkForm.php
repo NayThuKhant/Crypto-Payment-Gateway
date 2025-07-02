@@ -41,7 +41,7 @@ class NetworkForm
                                 $selectedCryptoIds = collect($get('../../cryptos'))
                                     ->pluck('crypto_id')
                                     ->filter()
-                                    ->reject(fn($id) => $id === $state)
+                                    ->reject(fn ($id) => $id === $state)
                                     ->unique()
                                     ->toArray();
 
@@ -64,7 +64,7 @@ class NetworkForm
                             ->hidden(function (Get $get) {
                                 $selectedCryptoId = $get('crypto_id');
 
-                                if (!$selectedCryptoId) {
+                                if (! $selectedCryptoId) {
                                     return true;
                                 }
 

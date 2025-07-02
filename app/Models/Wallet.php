@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Casts\MoneyCast;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Wallet extends Model
 {
@@ -17,6 +18,16 @@ class Wallet extends Model
     ];
 
     protected $casts = [
-        'balance' => MoneyCast::class
+        'balance' => MoneyCast::class,
     ];
+
+    public function crypto(): BelongsTo
+    {
+        return $this->belongsTo(Crypto::class);
+    }
+
+    public function customer(): BelongsTo
+    {
+        return $this->belongsTo(Customer::class);
+    }
 }
