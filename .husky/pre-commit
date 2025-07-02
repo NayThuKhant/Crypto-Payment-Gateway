@@ -1,0 +1,10 @@
+#bin/sh
+
+# Run Pint on staged PHP files
+./vendor/bin/pint $(git diff --cached --name-only --diff-filter=ACMR | grep '\.php$' | sed 's| |\\ |g')
+
+# Generate documentation
+php artisan scribe:generate
+
+# Stage any changes made by Pint and Scribe
+git add $(git diff --name-only)
