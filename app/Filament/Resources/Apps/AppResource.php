@@ -10,6 +10,7 @@ use App\Filament\Resources\Apps\Schemas\AppForm;
 use App\Filament\Resources\Apps\Tables\AppsTable;
 use App\Models\App;
 use BackedEnum;
+use Exception;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -20,13 +21,12 @@ class AppResource extends Resource
 {
     protected static ?string $model = App::class;
 
-
     protected static string|UnitEnum|null $navigationGroup = NavigationGroupEnum::APPS;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingStorefront;
 
     /**
-     * @throws \Exception
+     * @throws Exception
      */
     public static function form(Schema $schema): Schema
     {
@@ -34,7 +34,7 @@ class AppResource extends Resource
     }
 
     /**
-     * @throws \Exception
+     * @throws Exception
      */
     public static function table(Table $table): Table
     {
