@@ -23,7 +23,8 @@ class AppsTable
             ->columns([
                 FilamentTable::getIdColumn(),
                 TextColumn::make('name')
-                    ->searchable(),
+                    ->searchable()
+                    ->sortable(),
                 ...FilamentTable::getTimestampColumns(),
             ])
             ->filters([

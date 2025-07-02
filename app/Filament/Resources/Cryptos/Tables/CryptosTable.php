@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Cryptos\Tables;
 use App\Filament\FilamentTable;
 use Exception;
 use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -19,7 +20,8 @@ class CryptosTable
             ->columns([
                 FilamentTable::getIdColumn(),
                 TextColumn::make('name')
-                    ->searchable(),
+                    ->searchable()
+                    ->sortable(),
                 TextColumn::make('decimals')
                     ->searchable()
                     ->sortable(),
@@ -33,6 +35,7 @@ class CryptosTable
                 //
             ])
             ->recordActions([
+                ViewAction::make(),
                 EditAction::make(),
             ])
             ->toolbarActions([

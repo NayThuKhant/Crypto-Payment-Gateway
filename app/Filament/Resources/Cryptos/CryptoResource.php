@@ -10,6 +10,7 @@ use App\Filament\Resources\Cryptos\Schemas\CryptoForm;
 use App\Filament\Resources\Cryptos\Tables\CryptosTable;
 use App\Models\Crypto;
 use BackedEnum;
+use Exception;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -24,11 +25,17 @@ class CryptoResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCurrencyDollar;
 
+    /**
+     * @throws Exception
+     */
     public static function form(Schema $schema): Schema
     {
         return CryptoForm::configure($schema);
     }
 
+    /**
+     * @throws Exception
+     */
     public static function table(Table $table): Table
     {
         return CryptosTable::configure($table);
