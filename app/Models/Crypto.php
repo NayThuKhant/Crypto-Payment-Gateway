@@ -3,10 +3,14 @@
 namespace App\Models;
 
 use App\Enums\CryptoTypeEnum;
+use App\Observers\CryptoObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[ObservedBy(CryptoObserver::class)]
 class Crypto extends Model
 {
     use HasUuids;
@@ -22,6 +26,11 @@ class Crypto extends Model
         'decimals' => 'integer',
         'type' => CryptoTypeEnum::class,
     ];
+
+    public function wallets(): Crypto|HasMany
+    {
+        return $this->hasMany(Wallet::class);
+    }
 
     public function networks(): BelongsToMany
     {

@@ -2,10 +2,14 @@
 
 namespace App\Models;
 
+use App\Observers\CustomerObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[ObservedBy(CustomerObserver::class)]
 class Customer extends Model
 {
     use HasUuids;
@@ -18,5 +22,10 @@ class Customer extends Model
     public function app(): BelongsTo
     {
         return $this->belongsTo(App::class);
+    }
+
+    public function wallets(): Customer|HasMany
+    {
+       return $this->hasMany(Wallet::class);
     }
 }
