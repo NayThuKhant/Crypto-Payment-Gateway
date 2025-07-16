@@ -2,4 +2,4 @@
 
 Schedule::command('blockchain:process-networks')->everyMinute();
 Schedule::command('app:confirm-deposits')->everyMinute();
-Schedule::command('webhook:process')->everyMinute();
+Schedule::command('app:process-webhooks')->everyMinute();

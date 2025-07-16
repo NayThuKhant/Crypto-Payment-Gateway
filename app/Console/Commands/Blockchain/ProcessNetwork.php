@@ -50,7 +50,7 @@ class ProcessNetwork extends Command
                 $jobClass = $network->getJobClass();
 
                 // PROCESS BLOCKS
-                while ($network->last_block <= 8774163) {
+                while ($network->last_block <= $currentBlockNumber) {
                     try {
                         $job = new $jobClass($network->last_block, $network);
                         dispatch($job)->onQueue('blockchain_block');
