@@ -20,6 +20,6 @@ Route::group(['middleware' => [AuthenticateApp::class]], static function () {
     });
 });
 
-Route::post('/webhook', static function () {
+Route::post('/webhook', function () {
     return \App\Helpers\Responder::ok();
 });

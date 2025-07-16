@@ -29,11 +29,11 @@ class AppServiceProvider extends ServiceProvider
 
     public function loadMacros(): void
     {
-        Auth::macro('app', static function (): ?App {
+        Auth::macro('app', function (): ?App {
             return app()->bound('auth.app') ? app('auth.app') : null;
         });
 
-        Auth::macro('setApp', static function ($app) {
+        Auth::macro('setApp', function ($app) {
             app()->instance('auth.app', $app);
         });
 
