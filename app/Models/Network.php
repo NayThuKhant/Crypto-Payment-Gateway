@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use App\Jobs\ProcessEVMBlockJob;
+use App\Services\BaseNetworkService;
+use App\Services\EVMNetworkService;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -28,5 +31,20 @@ class Network extends Model
     public function cryptoNetworks(): HasMany
     {
         return $this->hasMany(CryptoNetwork::class);
+    }
+
+    public function service(): BaseNetworkService
+    {
+        return new EVMNetworkService($this);
+    }
+
+    public function getJobClass(): string
+    {
+        return ProcessEVMBlockJob::class;
+    }
+
+    public function walletAddresses(): HasMany
+    {
+        return $this->hasMany(WalletAddress::class);
     }
 }

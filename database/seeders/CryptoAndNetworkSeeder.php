@@ -23,8 +23,8 @@ class CryptoAndNetworkSeeder extends Seeder
                 'type' => CryptoTypeEnum::COIN,
             ],
             [
-                'name' => 'UMNIEX',
-                'symbol' => 'UMNIEX',
+                'name' => 'Paypal USD',
+                'symbol' => 'PYUSD',
                 'decimals' => 6,
                 'type' => CryptoTypeEnum::TOKEN,
             ],
@@ -48,8 +48,8 @@ class CryptoAndNetworkSeeder extends Seeder
                         'symbol' => 'ETH',
                     ],
                     [
-                        'symbol' => 'UMNIEX',
-                        'contract_address' => '0x9427195a2279e2CD15cF2b1B9b56332A0A692833',
+                        'symbol' => 'PYUSD',
+                        'contract_address' => '0xCaC524BcA292aaade2DF8A05cC58F0a65B1B3bB9',
                     ],
                 ],
             ],

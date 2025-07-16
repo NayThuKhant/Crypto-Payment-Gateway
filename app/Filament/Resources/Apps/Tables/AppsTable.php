@@ -22,6 +22,7 @@ class AppsTable
         return $table
             ->columns([
                 FilamentTable::getIdColumn(),
+                TextColumn::make('id')->copyable(),
                 TextColumn::make('name')
                     ->searchable()
                     ->sortable(),

@@ -86,6 +86,27 @@
                             </li>
                                                                         </ul>
                             </ul>
+                    <ul id="tocify-header-wallets" class="tocify-header">
+                <li class="tocify-item level-1" data-unique="wallets">
+                    <a href="#wallets">Wallets</a>
+                </li>
+                                    <ul id="tocify-subheader-wallets" class="tocify-subheader">
+                                                    <li class="tocify-item level-2" data-unique="wallets-GETapi-wallets">
+                                <a href="#wallets-GETapi-wallets">Get Wallets</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="wallets-deposit">
+                                <a href="#wallets-deposit">Deposit</a>
+                            </li>
+                                                            <ul id="tocify-subheader-wallets-deposit" class="tocify-subheader">
+                                                                            <li class="tocify-item level-3" data-unique="wallets-GETapi-wallets--wallet_id--address">
+                                            <a href="#wallets-GETapi-wallets--wallet_id--address">Get crypto address to deposit crypto into a crypto wallet</a>
+                                        </li>
+                                                                            <li class="tocify-item level-3" data-unique="wallets-GETapi-wallets--wallet_id--deposits">
+                                            <a href="#wallets-GETapi-wallets--wallet_id--deposits">Get deposit history for a wallet</a>
+                                        </li>
+                                                                    </ul>
+                                                                        </ul>
+                            </ul>
             </div>
 
     <ul class="toc-footer" id="toc-footer">
@@ -95,7 +116,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: July 2, 2025</li>
+        <li>Last updated: July 14, 2025</li>
     </ul>
 </div>
 
@@ -426,6 +447,485 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <p>Must not be greater than 255 characters. Example: <code>b</code></p>
         </div>
         </form>
+
+                <h1 id="wallets">Wallets</h1>
+
+    
+
+                                <h2 id="wallets-GETapi-wallets">Get Wallets</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-GETapi-wallets">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://crypto-payment-gateway.test/api/wallets" \
+    --header "X-App-ID: architecto" \
+    --header "X-App-Secret: architecto" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://crypto-payment-gateway.test/api/wallets"
+);
+
+const headers = {
+    "X-App-ID": "architecto",
+    "X-App-Secret": "architecto",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-wallets">
+            <blockquote>
+            <p>Example response (500):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Server Error&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-wallets" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-wallets"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-wallets"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-wallets" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-wallets">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-wallets" data-method="GET"
+      data-path="api/wallets"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-wallets', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-wallets"
+                    onclick="tryItOut('GETapi-wallets');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-wallets"
+                    onclick="cancelTryOut('GETapi-wallets');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-wallets"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/wallets</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>X-App-ID</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="X-App-ID"                data-endpoint="GETapi-wallets"
+               value="architecto"
+               data-component="header">
+    <br>
+<p>Example: <code>architecto</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>X-App-Secret</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="X-App-Secret"                data-endpoint="GETapi-wallets"
+               value="architecto"
+               data-component="header">
+    <br>
+<p>Example: <code>architecto</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-wallets"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-wallets"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                                <h2 id="wallets-deposit">Deposit</h2>
+                                                    <h2 id="wallets-GETapi-wallets--wallet_id--address">Get crypto address to deposit crypto into a crypto wallet</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-GETapi-wallets--wallet_id--address">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://crypto-payment-gateway.test/api/wallets/0197ff53-e53a-72b5-9c47-27b895ebdfdb/address" \
+    --header "X-App-ID: architecto" \
+    --header "X-App-Secret: architecto" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://crypto-payment-gateway.test/api/wallets/0197ff53-e53a-72b5-9c47-27b895ebdfdb/address"
+);
+
+const headers = {
+    "X-App-ID": "architecto",
+    "X-App-Secret": "architecto",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-wallets--wallet_id--address">
+            <blockquote>
+            <p>Example response (500):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Server Error&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-wallets--wallet_id--address" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-wallets--wallet_id--address"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-wallets--wallet_id--address"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-wallets--wallet_id--address" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-wallets--wallet_id--address">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-wallets--wallet_id--address" data-method="GET"
+      data-path="api/wallets/{wallet_id}/address"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-wallets--wallet_id--address', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-wallets--wallet_id--address"
+                    onclick="tryItOut('GETapi-wallets--wallet_id--address');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-wallets--wallet_id--address"
+                    onclick="cancelTryOut('GETapi-wallets--wallet_id--address');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-wallets--wallet_id--address"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/wallets/{wallet_id}/address</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>X-App-ID</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="X-App-ID"                data-endpoint="GETapi-wallets--wallet_id--address"
+               value="architecto"
+               data-component="header">
+    <br>
+<p>Example: <code>architecto</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>X-App-Secret</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="X-App-Secret"                data-endpoint="GETapi-wallets--wallet_id--address"
+               value="architecto"
+               data-component="header">
+    <br>
+<p>Example: <code>architecto</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-wallets--wallet_id--address"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-wallets--wallet_id--address"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>wallet_id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="wallet_id"                data-endpoint="GETapi-wallets--wallet_id--address"
+               value="0197ff53-e53a-72b5-9c47-27b895ebdfdb"
+               data-component="url">
+    <br>
+<p>The ID of the wallet. Example: <code>0197ff53-e53a-72b5-9c47-27b895ebdfdb</code></p>
+            </div>
+                    </form>
+
+                    <h2 id="wallets-GETapi-wallets--wallet_id--deposits">Get deposit history for a wallet</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-GETapi-wallets--wallet_id--deposits">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://crypto-payment-gateway.test/api/wallets/0197ff53-e53a-72b5-9c47-27b895ebdfdb/deposits" \
+    --header "X-App-ID: architecto" \
+    --header "X-App-Secret: architecto" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://crypto-payment-gateway.test/api/wallets/0197ff53-e53a-72b5-9c47-27b895ebdfdb/deposits"
+);
+
+const headers = {
+    "X-App-ID": "architecto",
+    "X-App-Secret": "architecto",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-wallets--wallet_id--deposits">
+            <blockquote>
+            <p>Example response (500):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Server Error&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-wallets--wallet_id--deposits" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-wallets--wallet_id--deposits"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-wallets--wallet_id--deposits"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-wallets--wallet_id--deposits" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-wallets--wallet_id--deposits">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-wallets--wallet_id--deposits" data-method="GET"
+      data-path="api/wallets/{wallet_id}/deposits"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-wallets--wallet_id--deposits', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-wallets--wallet_id--deposits"
+                    onclick="tryItOut('GETapi-wallets--wallet_id--deposits');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-wallets--wallet_id--deposits"
+                    onclick="cancelTryOut('GETapi-wallets--wallet_id--deposits');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-wallets--wallet_id--deposits"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/wallets/{wallet_id}/deposits</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>X-App-ID</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="X-App-ID"                data-endpoint="GETapi-wallets--wallet_id--deposits"
+               value="architecto"
+               data-component="header">
+    <br>
+<p>Example: <code>architecto</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>X-App-Secret</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="X-App-Secret"                data-endpoint="GETapi-wallets--wallet_id--deposits"
+               value="architecto"
+               data-component="header">
+    <br>
+<p>Example: <code>architecto</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-wallets--wallet_id--deposits"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-wallets--wallet_id--deposits"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>wallet_id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="wallet_id"                data-endpoint="GETapi-wallets--wallet_id--deposits"
+               value="0197ff53-e53a-72b5-9c47-27b895ebdfdb"
+               data-component="url">
+    <br>
+<p>The ID of the wallet. Example: <code>0197ff53-e53a-72b5-9c47-27b895ebdfdb</code></p>
+            </div>
+                    </form>
 
             
 
