@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\ActiveInactiveStatusesEnum;
 use App\Jobs\ProcessEVMBlockJob;
 use App\Services\BaseNetworkService;
 use App\Services\EVMNetworkService;
@@ -46,5 +47,10 @@ class Network extends Model
     public function walletAddresses(): HasMany
     {
         return $this->hasMany(WalletAddress::class);
+    }
+
+    public function isActive(): bool
+    {
+        return $this->status === ActiveInactiveStatusesEnum::ACTIVE;
     }
 }
